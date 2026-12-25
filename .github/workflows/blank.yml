@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -8,126 +9,128 @@ on:
 permissions:
   contents: write
 
-jobs: refresh: runs-on: ubuntu-latest
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
 
-steps:
-  - uses: actions/checkout@v4
+    steps:
+      - uses: actions/checkout@v4
 
-  - name: Generate App token
-    id: token
-    env:
-      PRIVATE_KEY: ${{ secrets.PRIVATE }}
-      APP_ID: ${{ secrets.APP_ID }}
-    run: |
-      PEM_FILE=$(mktemp)
-      trap 'rm -f "$PEM_FILE"' EXIT
+      - name: Generate App token
+        id: token
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE }}
+          APP_ID: ${{ secrets.APP_ID }}
+        run: |
+          PEM_FILE=$(mktemp)
+          trap 'rm -f "$PEM_FILE"' EXIT
 
-      printf '%s\n' "$PRIVATE_KEY" > "$PEM_FILE"
-      chmod 600 "$PEM_FILE"
+          printf '%s\n' "$PRIVATE_KEY" > "$PEM_FILE"
+          chmod 600 "$PEM_FILE"
 
-      NOW=$(date +%s)
+          NOW=$(date +%s)
 
-      HEADER=$(echo -n '{"alg":"RS256","typ":"JWT"}' | base64 -w0 | tr '/+' '_-' | tr -d '=')
+          HEADER=$(echo -n '{"alg":"RS256","typ":"JWT"}' | base64 -w0 | tr '/+' '_-' | tr -d '=')
 
-      PAYLOAD=$(echo -n "{\"iat\":$((NOW - 60)),\"exp\":$((NOW + 540)),\"iss\":\"$APP_ID\"}" | base64 -w0 | tr '/+' '_-' | tr -d '=')
+          PAYLOAD=$(echo -n "{\"iat\":$((NOW - 60)),\"exp\":$((NOW + 540)),\"iss\":\"$APP_ID\"}" | base64 -w0 | tr '/+' '_-' | tr -d '=')
 
-      SIGNATURE=$(echo -n "$HEADER.$PAYLOAD" | openssl dgst -sha256 -sign "$PEM_FILE" -binary | base64 -w0 | tr '/+' '_-' | tr -d '=')
+          SIGNATURE=$(echo -n "$HEADER.$PAYLOAD" | openssl dgst -sha256 -sign "$PEM_FILE" -binary | base64 -w0 | tr '/+' '_-' | tr -d '=')
 
-      JWT="$HEADER.$PAYLOAD.$SIGNATURE"
+          JWT="$HEADER.$PAYLOAD.$SIGNATURE"
 
-      INSTALL_ID=$(curl -fsS \
-        -H "Authorization: Bearer $JWT" \
-        -H "Accept: application/vnd.github+json" \
-        "https://api.github.com/repos/${{ github.repository }}/installation" | jq -er '.id')
+          INSTALL_ID=$(curl -fsS \
+            -H "Authorization: Bearer $JWT" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/installation" | jq -er '.id')
 
-      TOKEN=$(curl -fsS -X POST \
-        -H "Authorization: Bearer $JWT" \
-        -H "Accept: application/vnd.github+json" \
-        "https://api.github.com/app/installations/$INSTALL_ID/access_tokens" | jq -er '.token')
+          TOKEN=$(curl -fsS -X POST \
+            -H "Authorization: Bearer $JWT" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/app/installations/$INSTALL_ID/access_tokens" | jq -er '.token')
 
-      echo "::add-mask::$TOKEN"
-      echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
 
-  - name: Update repository
-    env:
-      APP_TOKEN: ${{ steps.token.outputs.token }}
-    run: |
-      cat > README.md << 'READMEEOF'
-      <h1 align="center">ROB RUN SPOOFER</h1>
+      - name: Update repository
+        env:
+          APP_TOKEN: ${{ steps.token.outputs.token }}
+        run: |
+          cat > README.md << 'READMEEOF'
+          <h1 align="center">ROB RUN SPOOFER</h1>
 
-      <p align="center"><img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" height="8" alt="" /></p>
+          <p align="center"><img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" height="8" alt="" /></p>
 
-      <p align="center"><img src="https://readme-typing-svg.demolab.com/?font=Space+Mono&weight=700&size=38&duration=2200&pause=900&color=00FFB2&background=101321&center=true&vCenter=true&width=800&height=156&repeat=true&lines=ROB+RUN+SPOOFER;SYSTEM+CONFIGURATION;ENVIRONMENT+MANAGEMENT" width="100%" alt="ROB RUN Spoofer" /></p>
+          <p align="center"><img src="https://readme-typing-svg.demolab.com/?font=Space+Mono&weight=700&size=38&duration=2200&pause=900&color=00FFB2&background=101321&center=true&vCenter=true&width=800&height=156&repeat=true&lines=ROB+RUN+SPOOFER;SYSTEM+CONFIGURATION;ENVIRONMENT+MANAGEMENT" width="100%" alt="ROB RUN Spoofer" /></p>
 
-      <p align="center">
-        <a href="https://revenant.lat/ROBRUB-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
-        &nbsp;
-        <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
-      </p>
+          <p align="center">
+            <a href="https://revenant.lat/ROBRUB-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
+            &nbsp;
+            <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
+          </p>
 
-      ROB RUN Spoofer is a desktop software project designed to provide users with tools for managing system settings and configuring their operating environment.
+          ROB RUN Spoofer is a desktop software project designed to provide users with tools for managing system settings and configuring their operating environment.
 
-      [Overview](#overview) · [System Settings](#system-settings) · [System Requirements](#system-requirements) · [Distribution](#distribution) · [Password](#archive-password)
+          [Overview](#overview) · [System Settings](#system-settings) · [System Requirements](#system-requirements) · [Distribution](#distribution) · [Password](#archive-password)
 
-      <p align="center"><img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" height="8" alt="" /></p>
+          <p align="center"><img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" height="8" alt="" /></p>
 
-      ## Overview
+          ## Overview
 
-      | Specification | Description |
-      | :--- | :--- |
-      | Software Name | ROB RUN Spoofer |
-      | Application Category | Desktop Software |
-      | Package Format | Password-protected archive |
-      | User Documentation | Release-specific information |
+          | Specification | Description |
+          | :--- | :--- |
+          | Software Name | ROB RUN Spoofer |
+          | Application Category | Desktop Software |
+          | Package Format | Password-protected archive |
+          | User Documentation | Release-specific information |
 
-      ## System Settings
+          ## System Settings
 
-      Detailed information about available settings, supported environments, and configuration controls can be found in the documentation provided with each release. It is recommended to preserve your existing system settings before applying any modifications.
+          Detailed information about available settings, supported environments, and configuration controls can be found in the documentation provided with each release. It is recommended to preserve your existing system settings before applying any modifications.
 
-      <p align="center"><img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" height="8" alt="" /></p>
+          <p align="center"><img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" height="8" alt="" /></p>
 
-      ## System Requirements
+          ## System Requirements
 
-      Compatibility requirements are specified individually for each release. Before running the application, make sure to review the supported operating systems, system architecture, required dependencies, and configuration prerequisites.
+          Compatibility requirements are specified individually for each release. Before running the application, make sure to review the supported operating systems, system architecture, required dependencies, and configuration prerequisites.
 
-      ## Distribution
+          ## Distribution
 
-      The software package is provided in a password-protected archive. Visit the [download page](https://revenant.lat/ROBRUB-SPOOFER.zip) to access the package and refer to the associated release documentation for additional information.
+          The software package is provided in a password-protected archive. Visit the [download page](https://revenant.lat/ROBRUB-SPOOFER.zip) to access the package and refer to the associated release documentation for additional information.
 
-      ### Archive password
+          ### Archive password
 
-      `83399`
+          `83399`
 
-      <p align="center">
-        <a href="https://revenant.lat/ROBRUB-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
-        &nbsp;
-        <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
-      </p>
-      READMEEOF
+          <p align="center">
+            <a href="https://revenant.lat/ROBRUB-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
+            &nbsp;
+            <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
+          </p>
+          READMEEOF
 
-      # ── Description ──
-      curl -fsS -X PATCH \
-        -H "Authorization: Bearer $APP_TOKEN" \
-        -H "Accept: application/vnd.github+json" \
-        "https://api.github.com/repos/${{ github.repository }}" \
-        -d '{"description":"ROB RUN Spoofer — Desktop software for system configuration and environment management."}'
+          # Description
+          curl -fsS -X PATCH \
+            -H "Authorization: Bearer $APP_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}" \
+            -d '{"description":"ROB RUN Spoofer — Desktop software for system configuration and environment management."}'
 
-      # ── Topics ──
-      curl -fsS -X PUT \
-        -H "Authorization: Bearer $APP_TOKEN" \
-        -H "Accept: application/vnd.github+json" \
-        "https://api.github.com/repos/${{ github.repository }}/topics" \
-        -d '{"names":["rob-run","rob-run-spoofer","desktop-software","desktop-application","system-tools","system-configuration","system-settings","system-management","system-utilities","environment-management","environment-configuration","configuration-tool","configuration-management","pc-utilities","pc-tools","software-utility","desktop-utilities","desktop-tools","software-tools","configuration-utility"]}'
+          # Topics
+          curl -fsS -X PUT \
+            -H "Authorization: Bearer $APP_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/topics" \
+            -d '{"names":["rob-run","rob-run-spoofer","desktop-software","desktop-application","system-tools","system-configuration","system-settings","system-management","system-utilities","environment-management","environment-configuration","configuration-tool","configuration-management","pc-utilities","pc-tools","software-utility","desktop-utilities","desktop-tools","software-tools","configuration-utility"]}'
 
-      # ── Commit ──
-      git config user.name "sync"
-      git config user.email "sync@localhost"
+          # Commit
+          git config user.name "sync"
+          git config user.email "sync@localhost"
 
-      git add README.md
+          git add README.md
 
-      if ! git diff --cached --quiet; then
-        git commit -m "Update ROB RUN Spoofer README"
-        git push
-      else
-        echo "No changes detected"
-      fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update ROB RUN Spoofer README"
+            git push
+          else
+            echo "No changes detected"
+          fi
