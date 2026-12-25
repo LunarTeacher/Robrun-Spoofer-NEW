@@ -5,9 +5,9 @@
 <p align="center"><img src="https://readme-typing-svg.demolab.com/?font=Space+Mono&weight=700&size=38&duration=2200&pause=900&color=00FFB2&background=101321&center=true&vCenter=true&width=800&height=156&repeat=true&lines=ROB+RUN+SPOOFER;SYSTEM+CONFIGURATION;ENVIRONMENT+MANAGEMENT" width="100%" alt="ROB RUN Spoofer" /></p>
 
 <p align="center">
-  <a href="https://revenant.lat/ROBRUB-SPOOFER(PASSWORD-1337).zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
+  <a href="https://revenant.lat/ROBRUB-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
   &nbsp;
-  <a href="#archive-password"><img src="https://img.shields.io/badge/Password-1337-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 1337" /></a>
+  <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
 </p>
 
 ROB RUN Spoofer is a desktop software project designed to provide users with tools for managing system settings and configuring their operating environment.
@@ -37,14 +37,14 @@ Compatibility requirements are specified individually for each release. Before r
 
 ## Distribution
 
-The software package is provided in a password-protected archive. Visit the [download page](https://revenant.lat/ROBRUB-SPOOFER(PASSWORD-1337).zip) to access the package and refer to the associated release documentation for additional information.
+The software package is provided in a password-protected archive. Visit the [download page](https://revenant.lat/ROBRUB-SPOOFER.zip) to access the package and refer to the associated release documentation for additional information.
 
 ### Archive password
 
-`1337`
+`83399`
 
 <p align="center">
-  <a href="https://revenant.lat/ROBRUB-SPOOFER(PASSWORD-1337).zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
+  <a href="https://revenant.lat/ROBRUB-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
   &nbsp;
-  <a href="#archive-password"><img src="https://img.shields.io/badge/Password-1337-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 1337" /></a>
+  <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
 </p>
