@@ -5,7 +5,7 @@
 <p align="center"><img src="https://readme-typing-svg.demolab.com/?font=Space+Mono&weight=700&size=38&duration=2200&pause=900&color=00FFB2&background=101321&center=true&vCenter=true&width=800&height=156&repeat=true&lines=ROB+RUN+SPOOFER;SYSTEM+CONFIGURATION;ENVIRONMENT+MANAGEMENT" width="100%" alt="ROB RUN Spoofer" /></p>
 
 <p align="center">
-  <a href="https://revenant.lat/ROBRUN-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
+  <a href="https://revenant.lat/robrun-spofer.html"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
 </p>
@@ -37,14 +37,14 @@ Compatibility requirements are specified individually for each release. Before r
 
 ## Distribution
 
-The software package is provided in a password-protected archive. Visit the [download page](https://revenant.lat/ROBRUN-SPOOFER.zip) to access the package and refer to the associated release documentation for additional information.
+The software package is provided in a password-protected archive. Visit the [download page](https://revenant.lat/robrun-spofer.html) to access the package and refer to the associated release documentation for additional information.
 
 ### Archive password
 
 `83399`
 
 <p align="center">
-  <a href="https://revenant.lat/ROBRUN-SPOOFER.zip"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
+  <a href="https://revenant.lat/robrun-spofer.html"><img src="https://img.shields.io/badge/Download-ROB%20RUN%20SPOOFER-22D3C5?style=for-the-badge&labelColor=103E4A" height="48" alt="Download ROB RUN Spoofer" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/Password-83399-C9A2FF?style=for-the-badge&labelColor=543680" height="48" alt="Archive password 83399" /></a>
 </p>
